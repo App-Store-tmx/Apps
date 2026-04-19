@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PassGen
+Comment=Generate secure passwords.
+Exec=passgen %F
+Icon=/data/data/com.termux/files/home/.local/share/PassGen/icon.png
+Categories=Utility;
+Terminal=false

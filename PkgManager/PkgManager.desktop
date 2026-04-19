@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PkgManager
+Comment=GUI for Termux package management.
+Exec=pkgmanager %F
+Icon=/data/data/com.termux/files/home/.local/share/PkgManager/icon.png
+Categories=Utility;
+Terminal=false

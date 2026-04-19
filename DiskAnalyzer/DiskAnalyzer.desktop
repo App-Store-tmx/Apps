@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=DiskAnalyzer
+Comment=Analyze disk usage.
+Exec=diskanalyzer %F
+Icon=/data/data/com.termux/files/home/.local/share/DiskAnalyzer/icon.png
+Categories=Utility;
+Terminal=false

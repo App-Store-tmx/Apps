@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Downloader
+Comment=Download files from the web.
+Exec=downloader %F
+Icon=/data/data/com.termux/files/home/.local/share/Downloader/icon.png
+Categories=Utility;
+Terminal=false

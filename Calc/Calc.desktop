@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Calc
+Comment=Simple calculator.
+Exec=calc %F
+Icon=/data/data/com.termux/files/home/.local/share/Calc/icon.png
+Categories=Utility;
+Terminal=false

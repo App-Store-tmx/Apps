@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Battery
+Comment=Check battery status.
+Exec=battery %F
+Icon=/data/data/com.termux/files/home/.local/share/Battery/icon.png
+Categories=Utility;
+Terminal=false

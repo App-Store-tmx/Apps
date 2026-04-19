@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ImgConvert
+Comment=Convert images using ImageMagick.
+Exec=imgconvert %F
+Icon=/data/data/com.termux/files/home/.local/share/ImgConvert/icon.png
+Categories=Utility;
+Terminal=false

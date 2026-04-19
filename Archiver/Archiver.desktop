@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Archiver
+Comment=GUI for 7z extraction and compression.
+Exec=archiver %F
+Icon=/data/data/com.termux/files/home/.local/share/Archiver/icon.png
+Categories=Utility;
+Terminal=false

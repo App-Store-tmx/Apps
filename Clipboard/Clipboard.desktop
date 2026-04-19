@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Clipboard
+Comment=Manage clipboard.
+Exec=clipboard %F
+Icon=/data/data/com.termux/files/home/.local/share/Clipboard/icon.png
+Categories=Utility;
+Terminal=false

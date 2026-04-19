@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Vibrate
+Comment=Trigger device vibration.
+Exec=vibrate %F
+Icon=/data/data/com.termux/files/home/.local/share/Vibrate/icon.png
+Categories=Utility;
+Terminal=false

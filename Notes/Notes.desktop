@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Notes
+Comment=Take simple notes.
+Exec=notes %F
+Icon=/data/data/com.termux/files/home/.local/share/Notes/icon.png
+Categories=Utility;
+Terminal=false

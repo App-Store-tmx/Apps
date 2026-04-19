@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NetScan
+Comment=Scan local network.
+Exec=netscan %F
+Icon=/data/data/com.termux/files/home/.local/share/NetScan/icon.png
+Categories=Utility;
+Terminal=false

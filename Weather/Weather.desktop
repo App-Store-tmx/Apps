@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Weather
+Comment=Check the weather.
+Exec=weather %F
+Icon=/data/data/com.termux/files/home/.local/share/Weather/icon.png
+Categories=Utility;
+Terminal=false

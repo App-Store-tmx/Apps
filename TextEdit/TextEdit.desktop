@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TextEdit
+Comment=Simple CustomTkinter text editor.
+Exec=textedit %F
+Icon=/data/data/com.termux/files/home/.local/share/TextEdit/icon.png
+Categories=Utility;
+Terminal=false

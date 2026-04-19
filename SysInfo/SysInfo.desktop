@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=SysInfo
+Comment=View system information.
+Exec=sysinfo %F
+Icon=/data/data/com.termux/files/home/.local/share/SysInfo/icon.png
+Categories=Utility;
+Terminal=false

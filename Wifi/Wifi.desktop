@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Wifi
+Comment=Check Wi-Fi info.
+Exec=wifi %F
+Icon=/data/data/com.termux/files/home/.local/share/Wifi/icon.png
+Categories=Utility;
+Terminal=false

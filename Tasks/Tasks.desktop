@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Tasks
+Comment=Manage daily tasks.
+Exec=tasks %F
+Icon=/data/data/com.termux/files/home/.local/share/Tasks/icon.png
+Categories=Utility;
+Terminal=false

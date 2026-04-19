@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Torch
+Comment=Toggle device flashlight.
+Exec=torch %F
+Icon=/data/data/com.termux/files/home/.local/share/Torch/icon.png
+Categories=Utility;
+Terminal=false

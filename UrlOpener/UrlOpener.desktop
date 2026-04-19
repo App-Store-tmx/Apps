@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=UrlOpener
+Comment=Open URLs in browser.
+Exec=urlopener %F
+Icon=/data/data/com.termux/files/home/.local/share/UrlOpener/icon.png
+Categories=Utility;
+Terminal=false

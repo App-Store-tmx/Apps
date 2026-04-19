@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TTS
+Comment=Text to speech engine.
+Exec=tts %F
+Icon=/data/data/com.termux/files/home/.local/share/TTS/icon.png
+Categories=Utility;
+Terminal=false
