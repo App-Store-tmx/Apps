@@ -1,7 +1,4 @@
 import customtkinter as ctk
-import subprocess
-import sys
-import os
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
@@ -10,50 +7,42 @@ class CalcApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("Calc")
-        self.geometry("500x400")
-        
-        # Load icon if it exists (for the window icon)
-        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
-        if os.path.exists(icon_path):
-             try:
-                 from PIL import Image
-                 img = Image.open(icon_path)
-                 self.wm_iconphoto(True, ctk.CTkImage(img))
-             except:
-                 pass
+        self.geometry("350x500")
+        self.resizable(False, False)
 
-        self.label = ctk.CTkLabel(self, text="Calc - Simple calculator.", font=ctk.CTkFont(size=16, weight="bold"))
-        self.label.pack(pady=20, padx=20)
-        
-        self.btn = ctk.CTkButton(self, text="Run Action", command=self.run_action)
-        self.btn.pack(pady=10)
-        
-        self.output = ctk.CTkTextbox(self, width=460, height=250)
-        self.output.pack(pady=10, padx=20)
+        self.entry = ctk.CTkEntry(self, width=310, height=70, font=ctk.CTkFont(size=32), justify="right")
+        self.entry.grid(row=0, column=0, columnspan=4, padx=20, pady=20)
 
-        if len(sys.argv) > 1:
-            target_file = sys.argv[1]
-            self.output.insert("0.0", f"Loaded target: {target_file}\n")
-            self.target_file = target_file
+        buttons = [
+            '7', '8', '9', '/',
+            '4', '5', '6', '*',
+            '1', '2', '3', '-',
+            'C', '0', '=', '+'
+        ]
+
+        row = 1
+        col = 0
+        for button in buttons:
+            cmd = lambda x=button: self.click(x)
+            ctk.CTkButton(self, text=button, width=70, height=70, font=ctk.CTkFont(size=20), command=cmd).grid(row=row, column=col, padx=5, pady=5)
+            col += 1
+            if col > 3:
+                col = 0
+                row += 1
+
+    def click(self, char):
+        if char == '=':
+            try:
+                res = str(eval(self.entry.get()))
+                self.entry.delete(0, "end")
+                self.entry.insert(0, res)
+            except:
+                self.entry.delete(0, "end")
+                self.entry.insert(0, "Error")
+        elif char == 'C':
+            self.entry.delete(0, "end")
         else:
-            self.target_file = None
-
-    def run_action(self):
-        self.output.delete("0.0", "end")
-        try:
-            cmd = ["calc"]
-            if self.target_file:
-                cmd.append(self.target_file)
-            else:
-                cmd.append("--help")
-                
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            output_text = result.stdout if result.stdout else result.stderr
-            if not output_text:
-                output_text = "Command executed with no output."
-            self.output.insert("0.0", output_text)
-        except Exception as e:
-            self.output.insert("0.0", f"Error: {e}\nEnsure 'calc' is installed.")
+            self.entry.insert("end", char)
 
 if __name__ == "__main__":
     app = CalcApp()

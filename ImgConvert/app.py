@@ -1,59 +1,36 @@
 import customtkinter as ctk
+from tkinter import filedialog
 import subprocess
-import sys
 import os
-
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
 
 class ImgConvertApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("ImgConvert")
-        self.geometry("500x400")
-        
-        # Load icon if it exists (for the window icon)
-        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
-        if os.path.exists(icon_path):
-             try:
-                 from PIL import Image
-                 img = Image.open(icon_path)
-                 self.wm_iconphoto(True, ctk.CTkImage(img))
-             except:
-                 pass
+        self.geometry("450x350")
 
-        self.label = ctk.CTkLabel(self, text="ImgConvert - Convert images using ImageMagick.", font=ctk.CTkFont(size=16, weight="bold"))
-        self.label.pack(pady=20, padx=20)
+        self.src_btn = ctk.CTkButton(self, text="Select Image", command=self.browse)
+        self.src_btn.pack(pady=20)
         
-        self.btn = ctk.CTkButton(self, text="Run Action", command=self.run_action)
-        self.btn.pack(pady=10)
-        
-        self.output = ctk.CTkTextbox(self, width=460, height=250)
-        self.output.pack(pady=10, padx=20)
+        self.path = None
+        self.path_label = ctk.CTkLabel(self, text="No file selected")
+        self.path_label.pack()
 
-        if len(sys.argv) > 1:
-            target_file = sys.argv[1]
-            self.output.insert("0.0", f"Loaded target: {target_file}\n")
-            self.target_file = target_file
-        else:
-            self.target_file = None
+        self.format_menu = ctk.CTkOptionMenu(self, values=["png", "jpg", "webp", "gif"])
+        self.format_menu.pack(pady=20)
 
-    def run_action(self):
-        self.output.delete("0.0", "end")
-        try:
-            cmd = ["convert"]
-            if self.target_file:
-                cmd.append(self.target_file)
-            else:
-                cmd.append("--help")
-                
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            output_text = result.stdout if result.stdout else result.stderr
-            if not output_text:
-                output_text = "Command executed with no output."
-            self.output.insert("0.0", output_text)
-        except Exception as e:
-            self.output.insert("0.0", f"Error: {e}\nEnsure 'convert' is installed.")
+        ctk.CTkButton(self, text="Convert", fg_color="green", command=self.convert).pack(pady=10)
+
+    def browse(self):
+        self.path = filedialog.askopenfilename(filetypes=[("Images", "*.png *.jpg *.jpeg *.webp *.gif")])
+        if self.path:
+            self.path_label.configure(text=os.path.basename(self.path))
+
+    def convert(self):
+        if self.path:
+            out = os.path.splitext(self.path)[0] + "." + self.format_menu.get()
+            subprocess.run(["convert", self.path, out])
+            self.path_label.configure(text=f"Saved as: {os.path.basename(out)}")
 
 if __name__ == "__main__":
     app = ImgConvertApp()

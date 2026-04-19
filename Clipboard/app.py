@@ -1,59 +1,27 @@
 import customtkinter as ctk
 import subprocess
-import sys
-import os
-
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
 
 class ClipboardApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("Clipboard")
         self.geometry("500x400")
-        
-        # Load icon if it exists (for the window icon)
-        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
-        if os.path.exists(icon_path):
-             try:
-                 from PIL import Image
-                 img = Image.open(icon_path)
-                 self.wm_iconphoto(True, ctk.CTkImage(img))
-             except:
-                 pass
 
-        self.label = ctk.CTkLabel(self, text="Clipboard - Manage clipboard.", font=ctk.CTkFont(size=16, weight="bold"))
-        self.label.pack(pady=20, padx=20)
-        
-        self.btn = ctk.CTkButton(self, text="Run Action", command=self.run_action)
-        self.btn.pack(pady=10)
-        
-        self.output = ctk.CTkTextbox(self, width=460, height=250)
-        self.output.pack(pady=10, padx=20)
+        self.text = ctk.CTkTextbox(self, height=200)
+        self.text.pack(pady=20, padx=20, fill="both", expand=True)
 
-        if len(sys.argv) > 1:
-            target_file = sys.argv[1]
-            self.output.insert("0.0", f"Loaded target: {target_file}\n")
-            self.target_file = target_file
-        else:
-            self.target_file = None
+        self.btn_frame = ctk.CTkFrame(self)
+        self.btn_frame.pack(pady=20)
+        ctk.CTkButton(self.btn_frame, text="Get Clipboard", command=self.get_clip).pack(side="left", padx=10)
+        ctk.CTkButton(self.btn_frame, text="Set Clipboard", command=self.set_clip).pack(side="left", padx=10)
 
-    def run_action(self):
-        self.output.delete("0.0", "end")
-        try:
-            cmd = ["termux-clipboard-get"]
-            if self.target_file:
-                cmd.append(self.target_file)
-            else:
-                cmd.append("--help")
-                
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            output_text = result.stdout if result.stdout else result.stderr
-            if not output_text:
-                output_text = "Command executed with no output."
-            self.output.insert("0.0", output_text)
-        except Exception as e:
-            self.output.insert("0.0", f"Error: {e}\nEnsure 'termux-clipboard-get' is installed.")
+    def get_clip(self):
+        res = subprocess.run(["termux-clipboard-get"], capture_output=True, text=True)
+        self.text.delete("0.0", "end")
+        self.text.insert("0.0", res.stdout)
+
+    def set_clip(self):
+        subprocess.run(["termux-clipboard-set", self.text.get("0.0", "end")])
 
 if __name__ == "__main__":
     app = ClipboardApp()

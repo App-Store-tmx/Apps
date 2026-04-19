@@ -1,59 +1,37 @@
 import customtkinter as ctk
 import subprocess
-import sys
-import os
-
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
 
 class PkgManagerApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("PkgManager")
-        self.geometry("500x400")
-        
-        # Load icon if it exists (for the window icon)
-        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
-        if os.path.exists(icon_path):
-             try:
-                 from PIL import Image
-                 img = Image.open(icon_path)
-                 self.wm_iconphoto(True, ctk.CTkImage(img))
-             except:
-                 pass
+        self.geometry("550x550")
 
-        self.label = ctk.CTkLabel(self, text="PkgManager - GUI for Termux package management.", font=ctk.CTkFont(size=16, weight="bold"))
-        self.label.pack(pady=20, padx=20)
-        
-        self.btn = ctk.CTkButton(self, text="Run Action", command=self.run_action)
-        self.btn.pack(pady=10)
-        
-        self.output = ctk.CTkTextbox(self, width=460, height=250)
-        self.output.pack(pady=10, padx=20)
+        self.search_entry = ctk.CTkEntry(self, placeholder_text="Search package...", width=300)
+        self.search_entry.pack(pady=20)
 
-        if len(sys.argv) > 1:
-            target_file = sys.argv[1]
-            self.output.insert("0.0", f"Loaded target: {target_file}\n")
-            self.target_file = target_file
-        else:
-            self.target_file = None
+        self.btn_frame = ctk.CTkFrame(self)
+        self.btn_frame.pack(pady=10)
+        ctk.CTkButton(self.btn_frame, text="Search", command=self.search).pack(side="left", padx=5)
+        ctk.CTkButton(self.btn_frame, text="Update", command=self.update_pkgs).pack(side="left", padx=5)
 
-    def run_action(self):
-        self.output.delete("0.0", "end")
-        try:
-            cmd = ["pkg"]
-            if self.target_file:
-                cmd.append(self.target_file)
-            else:
-                cmd.append("--help")
-                
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            output_text = result.stdout if result.stdout else result.stderr
-            if not output_text:
-                output_text = "Command executed with no output."
-            self.output.insert("0.0", output_text)
-        except Exception as e:
-            self.output.insert("0.0", f"Error: {e}\nEnsure 'pkg' is installed.")
+        self.action_frame = ctk.CTkFrame(self)
+        self.action_frame.pack(pady=10)
+        ctk.CTkButton(self.action_frame, text="Install", fg_color="green", command=self.install).pack(side="left", padx=5)
+        ctk.CTkButton(self.action_frame, text="Remove", fg_color="red", command=self.remove).pack(side="left", padx=5)
+
+        self.output = ctk.CTkTextbox(self, font=("monospace", 11))
+        self.output.pack(padx=20, pady=20, fill="both", expand=True)
+
+    def run_cmd(self, cmd):
+        self.output.insert("end", f"> {{' '.join(cmd)}}\n")
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        self.output.insert("end", res.stdout or res.stderr)
+
+    def search(self): self.run_cmd(["pkg", "search", self.search_entry.get()])
+    def update_pkgs(self): self.run_cmd(["pkg", "update"])
+    def install(self): self.run_cmd(["pkg", "install", "-y", self.search_entry.get()])
+    def remove(self): self.run_cmd(["pkg", "uninstall", "-y", self.search_entry.get()])
 
 if __name__ == "__main__":
     app = PkgManagerApp()

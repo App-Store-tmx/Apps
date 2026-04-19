@@ -1,59 +1,31 @@
 import customtkinter as ctk
 import subprocess
-import sys
-import os
-
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
 
 class ProcessKillerApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("ProcessKiller")
-        self.geometry("500x400")
-        
-        # Load icon if it exists (for the window icon)
-        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
-        if os.path.exists(icon_path):
-             try:
-                 from PIL import Image
-                 img = Image.open(icon_path)
-                 self.wm_iconphoto(True, ctk.CTkImage(img))
-             except:
-                 pass
+        self.geometry("500x450")
 
-        self.label = ctk.CTkLabel(self, text="ProcessKiller - Kill misbehaving processes.", font=ctk.CTkFont(size=16, weight="bold"))
-        self.label.pack(pady=20, padx=20)
-        
-        self.btn = ctk.CTkButton(self, text="Run Action", command=self.run_action)
-        self.btn.pack(pady=10)
-        
-        self.output = ctk.CTkTextbox(self, width=460, height=250)
-        self.output.pack(pady=10, padx=20)
+        self.entry = ctk.CTkEntry(self, placeholder_text="Process Name or PID...", width=300)
+        self.entry.pack(pady=30)
 
-        if len(sys.argv) > 1:
-            target_file = sys.argv[1]
-            self.output.insert("0.0", f"Loaded target: {target_file}\n")
-            self.target_file = target_file
-        else:
-            self.target_file = None
+        ctk.CTkButton(self, text="Kill Process", fg_color="red", command=self.kill).pack(pady=10)
+        ctk.CTkButton(self, text="List Processes (ps)", command=self.list_ps).pack(pady=10)
 
-    def run_action(self):
+        self.output = ctk.CTkTextbox(self, font=("monospace", 11))
+        self.output.pack(padx=20, pady=20, fill="both", expand=True)
+
+    def kill(self):
+        target = self.entry.get()
+        if target:
+            res = subprocess.run(["killall", target] if not target.isdigit() else ["kill", "-9", target], capture_output=True, text=True)
+            self.output.insert("end", f"Killed {{target}}: {{res.stderr or 'Success'}}\n")
+
+    def list_ps(self):
+        res = subprocess.run(["ps", "-A"], capture_output=True, text=True)
         self.output.delete("0.0", "end")
-        try:
-            cmd = ["kill"]
-            if self.target_file:
-                cmd.append(self.target_file)
-            else:
-                cmd.append("--help")
-                
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            output_text = result.stdout if result.stdout else result.stderr
-            if not output_text:
-                output_text = "Command executed with no output."
-            self.output.insert("0.0", output_text)
-        except Exception as e:
-            self.output.insert("0.0", f"Error: {e}\nEnsure 'kill' is installed.")
+        self.output.insert("end", res.stdout)
 
 if __name__ == "__main__":
     app = ProcessKillerApp()

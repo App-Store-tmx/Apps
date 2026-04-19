@@ -1,59 +1,26 @@
 import customtkinter as ctk
 import subprocess
-import sys
-import os
-
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
 
 class WeatherApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("Weather")
-        self.geometry("500x400")
-        
-        # Load icon if it exists (for the window icon)
-        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
-        if os.path.exists(icon_path):
-             try:
-                 from PIL import Image
-                 img = Image.open(icon_path)
-                 self.wm_iconphoto(True, ctk.CTkImage(img))
-             except:
-                 pass
+        self.geometry("600x600")
 
-        self.label = ctk.CTkLabel(self, text="Weather - Check the weather.", font=ctk.CTkFont(size=16, weight="bold"))
-        self.label.pack(pady=20, padx=20)
-        
-        self.btn = ctk.CTkButton(self, text="Run Action", command=self.run_action)
-        self.btn.pack(pady=10)
-        
-        self.output = ctk.CTkTextbox(self, width=460, height=250)
-        self.output.pack(pady=10, padx=20)
+        self.city_entry = ctk.CTkEntry(self, placeholder_text="Enter City Name...", width=300)
+        self.city_entry.pack(pady=20)
 
-        if len(sys.argv) > 1:
-            target_file = sys.argv[1]
-            self.output.insert("0.0", f"Loaded target: {target_file}\n")
-            self.target_file = target_file
-        else:
-            self.target_file = None
+        ctk.CTkButton(self, text="Get Weather", command=self.fetch).pack(pady=10)
 
-    def run_action(self):
-        self.output.delete("0.0", "end")
-        try:
-            cmd = ["curl"]
-            if self.target_file:
-                cmd.append(self.target_file)
-            else:
-                cmd.append("--help")
-                
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            output_text = result.stdout if result.stdout else result.stderr
-            if not output_text:
-                output_text = "Command executed with no output."
-            self.output.insert("0.0", output_text)
-        except Exception as e:
-            self.output.insert("0.0", f"Error: {e}\nEnsure 'curl' is installed.")
+        self.output = ctk.CTkTextbox(self, font=("monospace", 12))
+        self.output.pack(padx=20, pady=20, fill="both", expand=True)
+
+    def fetch(self):
+        city = self.city_entry.get()
+        if city:
+            self.output.delete("0.0", "end")
+            res = subprocess.run(["curl", "-s", f"wttr.in/{{city}}?m"], capture_output=True, text=True)
+            self.output.insert("end", res.stdout)
 
 if __name__ == "__main__":
     app = WeatherApp()

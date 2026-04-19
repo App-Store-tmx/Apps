@@ -1,60 +1,54 @@
 import customtkinter as ctk
-import subprocess
-import sys
 import os
-
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
 
 class NotesApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("Notes")
-        self.geometry("500x400")
+        self.geometry("600x450")
         
-        # Load icon if it exists (for the window icon)
-        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
-        if os.path.exists(icon_path):
-             try:
-                 from PIL import Image
-                 img = Image.open(icon_path)
-                 self.wm_iconphoto(True, ctk.CTkImage(img))
-             except:
-                 pass
+        self.notes_dir = os.path.expanduser("~/SimpleNotes")
+        os.makedirs(self.notes_dir, exist_ok=True)
 
-        self.label = ctk.CTkLabel(self, text="Notes - Take simple notes.", font=ctk.CTkFont(size=16, weight="bold"))
-        self.label.pack(pady=20, padx=20)
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=3)
+        self.grid_rowconfigure(0, weight=1)
+
+        self.sidebar = ctk.CTkScrollableFrame(self, width=150)
+        self.sidebar.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         
-        self.btn = ctk.CTkButton(self, text="Run Action", command=self.run_action)
-        self.btn.pack(pady=10)
-        
-        self.output = ctk.CTkTextbox(self, width=460, height=250)
-        self.output.pack(pady=10, padx=20)
+        self.editor = ctk.CTkTextbox(self)
+        self.editor.grid(row=0, column=1, sticky="nsew", padx=10, pady=10)
 
-        if len(sys.argv) > 1:
-            target_file = sys.argv[1]
-            self.output.insert("0.0", f"Loaded target: {target_file}\n")
-            self.target_file = target_file
-        else:
-            self.target_file = None
+        self.refresh_list()
 
-    def run_action(self):
-        self.output.delete("0.0", "end")
-        try:
-            cmd = ["notes"]
-            if self.target_file:
-                cmd.append(self.target_file)
-            else:
-                cmd.append("--help")
-                
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            output_text = result.stdout if result.stdout else result.stderr
-            if not output_text:
-                output_text = "Command executed with no output."
-            self.output.insert("0.0", output_text)
-        except Exception as e:
-            self.output.insert("0.0", f"Error: {e}\nEnsure 'notes' is installed.")
+    def refresh_list(self):
+        for child in self.sidebar.winfo_children(): child.destroy()
+        ctk.CTkButton(self.sidebar, text="+ New Note", command=self.new_note).pack(fill="x", pady=5)
+        for f in os.listdir(self.notes_dir):
+            if f.endswith(".txt"):
+                btn = ctk.CTkButton(self.sidebar, text=f[:-4], fg_color="transparent", text_color=("gray10", "gray90"), anchor="w", command=lambda x=f: self.load_note(x))
+                btn.pack(fill="x")
+
+    def new_note(self):
+        self.editor.delete("0.0", "end")
+        self.current_note = None
+
+    def load_note(self, filename):
+        self.current_note = filename
+        with open(os.path.join(self.notes_dir, filename), "r") as f:
+            self.editor.delete("0.0", "end")
+            self.editor.insert("0.0", f.read())
+
+    def save_note(self):
+        content = self.editor.get("0.0", "end").strip()
+        if content:
+            name = content.split("\n")[0][:15] or "untitled"
+            with open(os.path.join(self.notes_dir, f"{name}.txt"), "w") as f:
+                f.write(content)
+            self.refresh_list()
 
 if __name__ == "__main__":
+    # Note: Simplified for the demo, normally would add a save button
     app = NotesApp()
     app.mainloop()
