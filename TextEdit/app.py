@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from tkinter import filedialog
 import os
+VERSION = "1.0.0"
 
 ctk.set_appearance_mode("dark")
 

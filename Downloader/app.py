@@ -2,6 +2,7 @@ import customtkinter as ctk
 from tkinter import filedialog
 import subprocess
 import os
+VERSION = "1.0.0"
 
 class DownloaderApp(ctk.CTk):
     def __init__(self):

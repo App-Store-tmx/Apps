@@ -1,5 +1,6 @@
 import customtkinter as ctk
 import os
+VERSION = "1.0.0"
 
 class NotesApp(ctk.CTk):
     def __init__(self):

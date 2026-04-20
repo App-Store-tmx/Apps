@@ -1,5 +1,6 @@
 import customtkinter as ctk
 import subprocess
+VERSION = "1.0.0"
 
 class UrlOpenerApp(ctk.CTk):
     def __init__(self):

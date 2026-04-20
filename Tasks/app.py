@@ -1,4 +1,5 @@
 import customtkinter as ctk
+VERSION = "1.0.0"
 
 class TasksApp(ctk.CTk):
     def __init__(self):

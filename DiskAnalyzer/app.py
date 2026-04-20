@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from tkinter import filedialog
 import subprocess
+VERSION = "1.0.0"
 
 class DiskAnalyzerApp(ctk.CTk):
     def __init__(self):
